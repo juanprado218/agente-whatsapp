@@ -10,6 +10,8 @@ import { DEFAULT_COUNTRY_CODE, normalizePhone } from "./phone";
  */
 export interface InboundMessage {
   from: string;
+  /** WhatsApp user id; equals `from` when the sender has no visible number */
+  userId?: string | null;
   type: string;
   text: string | null;
   wamid: string;
@@ -36,6 +38,47 @@ function sentAt(value: string | null | undefined): string | null {
 
 // Kept here too: callers import them from the normalizer.
 export { DEFAULT_COUNTRY_CODE, normalizePhone };
+
+/** The contact already linked to this WhatsApp user id, if any. */
+async function contactByUserId(
+  supabase: ReturnType<typeof svc>,
+  workspaceId: string,
+  userId: string,
+): Promise<{ id: string; phone: string } | null> {
+  const { data } = await supabase
+    .from("contacts")
+    .select("id, phone")
+    .eq("workspace_id", workspaceId)
+    .eq("custom_fields->>wa_user_id", userId)
+    .limit(1)
+    .maybeSingle();
+  return (data as { id: string; phone: string } | null) ?? null;
+}
+
+/**
+ * Which stored address a person with a user id belongs to, so they stay one
+ * contact whether or not WhatsApp includes their number in a given message.
+ */
+async function contactAddress(
+  supabase: ReturnType<typeof svc>,
+  workspaceId: string,
+  phone: string,
+  userId: string,
+): Promise<string> {
+  const known = await contactByUserId(supabase, workspaceId, userId);
+  if (phone === userId) return known?.phone ?? userId;
+  // The number showed up for someone filed under their user id: move the
+  // contact to the number. If the number already has its own contact, the
+  // unique constraint rejects this and that contact is used.
+  if (known?.phone === userId) {
+    await supabase
+      .from("contacts")
+      .update({ phone })
+      .eq("id", known.id)
+      .eq("workspace_id", workspaceId);
+  }
+  return phone;
+}
 
 export interface ProcessInboundResult {
   contact: ContactRow;
@@ -68,7 +111,9 @@ export async function processInbound(
     ((biRow?.structured as { default_country_code?: string } | null)
       ?.default_country_code as string) ?? DEFAULT_COUNTRY_CODE;
 
-  const phone = normalizePhone(normalized.from, defaultCc);
+  let phone = normalizePhone(normalized.from, defaultCc);
+  const userId = normalized.userId ?? null;
+  if (userId) phone = await contactAddress(supabase, workspaceId, phone, userId);
 
   // 1. Upsert contact
   // A user messaging the business first is implicit opt-in for service
@@ -101,6 +146,18 @@ export async function processInbound(
   }
 
   const contact = contactData as ContactRow;
+
+  // Remember the user id: later messages may come without the number.
+  const fields =
+    (contact as { custom_fields?: Record<string, unknown> | null }).custom_fields ?? {};
+  if (userId && fields.wa_user_id !== userId) {
+    const { error } = await supabase
+      .from("contacts")
+      .update({ custom_fields: { ...fields, wa_user_id: userId } })
+      .eq("id", contact.id)
+      .eq("workspace_id", workspaceId);
+    if (error) console.warn("[normalizer] could not save the WhatsApp user id");
+  }
 
   // 2. Upsert conversation — reset 24h window on every inbound
   const windowExpiresAt = new Date(
@@ -230,12 +287,17 @@ export async function processOutboundEcho(
 
   // Look up rather than upsert: an echo is not opt-in evidence, and a business
   // messaging someone first must not silently mark them as having consented.
-  const { data: contactRow } = await supabase
+  let { data: contactRow } = await supabase
     .from("contacts")
     .select("id")
     .eq("workspace_id", workspaceId)
     .eq("phone", phone)
     .maybeSingle();
+
+  // Someone filed under their user id, whose number the echo does carry.
+  if (!contactRow && echo.userId) {
+    contactRow = await contactByUserId(supabase, workspaceId, echo.userId);
+  }
 
   if (!contactRow) {
     // The human started a brand-new thread from their phone. We have no contact

@@ -268,6 +268,8 @@ export function parseInbound(
 }
 
 export interface OutboundEcho {
+  /** WhatsApp user id of the recipient, when the provider sends it */
+  userId?: string | null;
   /** Contact phone the business replied to */
   to: string;
   /** WhatsApp message ID of the human's message */

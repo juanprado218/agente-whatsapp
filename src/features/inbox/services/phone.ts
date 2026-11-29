@@ -18,6 +18,15 @@ export function phoneString(value: unknown): string | null {
 }
 
 /**
+ * Whether a stored "phone" is really a WhatsApp business-scoped user id
+ * (`CA.1349…`, `US.ENT.1181…`): what Meta sends instead of the number for
+ * people who use a username. It is kept as written and addressed as such.
+ */
+export function isUserId(value: string): boolean {
+  return /^[A-Z]{2}\.(ENT\.)?[A-Za-z0-9]+$/.test(value.trim());
+}
+
+/**
  * Normalises a phone string to E.164 format.
  * - Trims whitespace and separators, prepends '+' if missing; `00` (the
  *   international prefix) counts as '+'.
@@ -28,6 +37,7 @@ export function normalizePhone(
   phone: string,
   defaultCountryCode?: string,
 ): string {
+  if (isUserId(phone)) return phone.trim();
   const trimmed = phone.trim().replace(/[\s\-().]/g, "");
   if (trimmed.startsWith("+")) return `+${trimmed.slice(1).replace(/\D/g, "")}`;
   const digits = trimmed.replace(/\D/g, "");

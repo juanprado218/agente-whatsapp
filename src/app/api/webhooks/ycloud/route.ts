@@ -203,6 +203,30 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
     const normalized = parseInbound(body);
     if (!normalized) {
+      // Diagnostic: leave a trace of what was discarded. Only the event type,
+      // message type and field NAMES — never text, phone numbers or ids.
+      const raw = body as Record<string, unknown>;
+      const message = (raw.whatsappInboundMessage ?? raw.whatsappMessage) as
+        | Record<string, unknown>
+        | undefined;
+      // History backfills are expected to be ignored and can be very many.
+      if (raw.type !== "whatsapp.smb.history") {
+        const workspaceId = ws.workspace_id;
+        after(async () => {
+          const { error } = await supabase.from("events").insert({
+            workspace_id: workspaceId,
+            type: "inbound_discarded",
+            level: "warn",
+            payload: {
+              event_type: typeof raw.type === "string" ? raw.type : null,
+              message_type: typeof message?.type === "string" ? message.type : null,
+              event_fields: Object.keys(raw),
+              message_fields: Object.keys(message ?? {}),
+            },
+          });
+          if (error) console.warn("[webhook] could not record discarded event");
+        });
+      }
       return NextResponse.json({ received: true });
     }
 

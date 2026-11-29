@@ -61,8 +61,10 @@ export function verifyYCloudSignature(
 export interface NormalizedInbound {
   /** The workspace phone number (E.164) that received the message */
   workspacePhone: string;
-  /** Sender phone number (E.164) */
+  /** Sender phone number (E.164), or their user id when there is no number */
   from: string;
+  /** WhatsApp business-scoped user id, when YCloud sends it */
+  userId: string | null;
   /** Message type as reported by YCloud */
   type: string;
   /** The provider's own message type, before clamping (e.g. "reaction"). */
@@ -142,8 +144,14 @@ export function parseInbound(body: unknown): NormalizedInbound | null {
     const wamid = wimObj.wamid;
     if (typeof wamid !== "string" || !wamid) return null;
 
-    const from = wimObj.from;
-    if (typeof from !== "string" || !from) return null;
+    // People who use a username may arrive without a number, only a user id.
+    const userId =
+      typeof wimObj.fromUserId === "string" && wimObj.fromUserId
+        ? wimObj.fromUserId
+        : null;
+    const from =
+      typeof wimObj.from === "string" && wimObj.from ? wimObj.from : userId;
+    if (!from) return null;
 
     const to = wimObj.to;
     if (typeof to !== "string" || !to) return null;
@@ -205,6 +213,7 @@ export function parseInbound(body: unknown): NormalizedInbound | null {
     return {
       workspacePhone: to,
       from,
+      userId,
       type: toMessageType(msgType),
       rawType: msgType,
       text,
@@ -247,10 +256,15 @@ export function parseOutboundEcho(body: unknown): YCloudEcho | null {
     const message = event.whatsappMessage;
     if (typeof message !== "object" || message === null) return null;
     const m = message as Record<string, unknown>;
-    const { wamid, from, to } = m;
+    const { wamid, from } = m;
+    const userId =
+      [m.toUserId, m.recipientUserId].find(
+        (v): v is string => typeof v === "string" && v !== "",
+      ) ?? null;
+    const to = typeof m.to === "string" && m.to ? m.to : userId;
     if (typeof wamid !== "string" || !wamid) return null;
     if (typeof from !== "string" || !from) return null;
-    if (typeof to !== "string" || !to) return null;
+    if (!to) return null;
 
     const msgType = typeof m.type === "string" ? m.type : "unknown";
     const content = m[msgType] as Record<string, unknown> | undefined;
@@ -264,6 +278,7 @@ export function parseOutboundEcho(body: unknown): YCloudEcho | null {
     return {
       workspacePhone: from,
       to,
+      userId,
       wamid,
       type: toMessageType(msgType),
       text,

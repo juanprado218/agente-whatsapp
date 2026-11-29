@@ -1,5 +1,5 @@
 import type { MetaTemplateComponent } from "@/features/settings/lib/template-form";
-import { matchesOwnNumber, normalizePhone, placePhone } from "./phone";
+import { isUserId, matchesOwnNumber, normalizePhone, placePhone } from "./phone";
 
 const YCLOUD_BASE_URL = "https://api.ycloud.com/v2";
 const YCLOUD_MESSAGES_URL = `${YCLOUD_BASE_URL}/whatsapp/messages`;
@@ -32,6 +32,11 @@ export interface SendTextResult {
   status: string;
 }
 
+/** A person without a visible number is addressed by user id, in `recipient`. */
+function addressee(to: string): { to: string } | { recipient: string } {
+  return isUserId(to) ? { recipient: to } : { to };
+}
+
 interface SendTextParams {
   apiKey: string;
   from: string;
@@ -58,7 +63,7 @@ export async function sendText(
     body: JSON.stringify({
       type: "text",
       from,
-      to,
+      ...addressee(to),
       text: { body },
     }),
   });
@@ -141,7 +146,7 @@ export async function sendTemplate(
     body: JSON.stringify({
       type: "template",
       from,
-      to,
+      ...addressee(to),
       template: {
         name: templateName,
         language: { code: language },
