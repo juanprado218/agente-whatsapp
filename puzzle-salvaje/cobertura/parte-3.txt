@@ -1,0 +1,134 @@
+# Cobertura LAAR contra entrega (continuación)
+
+| Ciudad | Provincia | Días de entrega | Trayecto | Regional |
+|---|---|---|---|---|
+| CANUTO | MANABÍ | LUNES , MIÉRCOLES Y VIERNES (EN LA TARDE) | SECUNDARIO | SANTO DOMINGO |
+| CHARAPOTO | MANABÍ | Martes y Jueves(En la tarde) | ESPECIAL | PORTOVIEJO |
+| CHONE | MANABÍ | De Lunes a Viernes (Sabado de 09:00 a 12:00) | SECUNDARIO | SANTO DOMINGO |
+| COLON | MANABÍ | Miércoles y viernes (En la tarde) | ESPECIAL | PORTOVIEJO |
+| COLORADO | MANABÍ | Lunes, Miercoles y Viernes | ESPECIAL | MANTA |
+| COSTA AZUL | MANABÍ | Miercoles | ESPECIAL | MANTA |
+| CRUCITA | MANABÍ | Lunes | ESPECIAL | PORTOVIEJO |
+| EL CARMEN | MANABÍ | De Lunes a Viernes (Sabado de 09:00 a 14:00) | PRINCIPAL | SANTO DOMINGO |
+| ESTANCILLA | MANABÍ | LUNES , MIÉRCOLES Y VIERNES (EN LA TARDE) | SECUNDARIO | SANTO DOMINGO |
+| FLAVIO ALFARO | MANABÍ | MARTES (EN LA TARDE) | SECUNDARIO | SANTO DOMINGO |
+| JAMA | MANABÍ | Lunes (En la tarde) | ESPECIAL | SANTO DOMINGO |
+| JARAMIJO | MANABÍ | Lunes, Miércoles y Viernes | ESPECIAL | MANTA |
+| JIPIJAPA | MANABÍ | Lunes a Viernes Desde (Guayaquil, Manta, Portoviejo, Machala y Cuenca) De otras ciudades 48 horas | ESPECIAL | GUAYAQUIL |
+| JUNIN | MANABÍ | LUNES , MIÉRCOLES (EN LA TARDE) | SECUNDARIO | SANTO DOMINGO |
+| LA DELICIA KM. 29 | MANABÍ | Lunes | ESPECIAL | EL CARMEN |
+| LEONIDAS PLAZA | MANABÍ | Martes, miércoles, Jueves, Viernes | ESPECIAL | SANTO DOMINGO |
+| MANTA | MANABÍ | De Lunes a Viernes (Sabado de 09:00 a 12:00) (48 horas Los Centros Comerciales) | PRINCIPAL | QUITO - GUAYAQUIL |
+| MONTECRISTI | MANABÍ | Lunes, Miércoles y Viernes | ESPECIAL | MANTA |
+| NUEVO ISRAEL | MANABÍ | Lunes | ESPECIAL | EL CARMEN |
+| OLMEDO | MANABÍ | Lunes (en la mañana) | ESPECIAL | PORTOVIEJO |
+| PAJAN | MANABÍ | Martes y Jueves (Previo envío 48 horas) | ESPECIAL | JIPIJAPA |
+| PEDERNALES | MANABÍ | Martes, jueves y viernes | SECUNDARIO | SANTO DOMINGO |
+| PICOAZA (DENTRO DEL PERIMETRO URBANO) | MANABÍ | Lunes a Viernes | ESPECIAL | PORTOVIEJO |
+| PORTOVIEJO | MANABÍ | De Lunes a Viernes (Sabado de 09:00 a 12:00) | PRINCIPAL | QUITO - GUAYAQUIL |
+| PUERTO CAYO | MANABÍ | Miércoles y Viernes (Previo envío 48 horas) | ESPECIAL | JIPIJAPA |
+| PUERTO LOPEZ | MANABÍ | Miércoles y Viernes (Previo envío 48 horas) | ESPECIAL | JIPIJAPA |
+| QUIROGA CHONE | MANABÍ | LUNES , MIÉRCOLES Y VIERNES (EN LA TARDE) | SECUNDARIO | SANTO DOMINGO |
+| RICAURTE MANABI | MANABÍ | MARTES (EN LA TARDE) | SECUNDARIO | SANTO DOMINGO |
+| RIO CHICO (DENTRO DEL PERIMETRO URBANO) | MANABÍ | Martes y Jueves(En la tarde) | ESPECIAL | PORTOVIEJO |
+| ROCAFUERTE | MANABÍ | Martes y Jueves(En la tarde) | ESPECIAL | PORTOVIEJO |
+| SAN ANTONIO DE CHONE | MANABÍ | LUNES , MIÉRCOLES Y VIERNES (EN LA TARDE) | SECUNDARIO | SANTO DOMINGO |
+| SAN PLACIDO (DENTRO DEL PERIMETRO URBANO) | MANABÍ | Martes y Jueves(En la tarde) | ESPECIAL | PORTOVIEJO |
+| SAN VICENTE | MANABÍ | Martes, miércoles, Jueves, Viernes | ESPECIAL | SANTO DOMINGO |
+| SANTA ANA | MANABÍ | Miércoles y Viernes (En la tarde) | ESPECIAL | PORTOVIEJO |
+| SUCRE | MANABÍ | Lunes a Viernes | ESPECIAL | SANTO DOMINGO |
+| TARQUI MANABÍ | MANABÍ | Lunes a Viernes | ESPECIAL | MANTA |
+| TOSAGUA | MANABÍ | LUNES , MIÉRCOLES Y VIERNES (EN LA TARDE) | SECUNDARIO | SANTO DOMINGO |
+| MACAS | MORONA SANTIAGO | Martes, Miércoles, Jueves y Viernes | ORIENTE | RIOBAMBA |
+| SUCUA | MORONA SANTIAGO | Martes y viernes | ORIENTE | RIOBAMBA |
+| ARCHIDONA | NAPO | Miércoles (tarde) | ORIENTE | AMBATO |
+| AROSEMENA TOLA | NAPO | Viernes (tarde) | ORIENTE | AMBATO |
+| CARLOS JULIO AROSEMENA | NAPO | Viernes (tarde) | ORIENTE | AMBATO |
+| CARLOS JULIO AROSEMENA TOLA | NAPO | Viernes (tarde) | ORIENTE | AMBATO |
+| EL CHACO | NAPO | Martes, Jueves | ORIENTE | QUITO |
+| MISAHUALLI | NAPO | Lunes (tarde) | ORIENTE | AMBATO |
+| PTO NAPO | NAPO | Lunes (tarde) | ORIENTE | AMBATO |
+| PUERTO NAPO | NAPO | Lunes (tarde) | ORIENTE | AMBATO |
+| TENA | NAPO | Martes, Miércoles, Jueves y Viernes (tarde) | ORIENTE | AMBATO |
+| (FRANCISCO DE ORELLANA) EL COCA | ORELLANA | De Lunes a Viernes (Sabado de 09:00 a 14:00) (48 horas desde Cuenca, Guayaquil) | ORIENTE | QUITO |
+| LA JOYA DE LOS SACHAS | ORELLANA | Miércoles y viernes (tarde) | ORIENTE | EL COCA |
+| LORETO | ORELLANA | Miércoles y viernes (tarde) | ORIENTE | EL COCA |
+| PUYO | PASTAZA | Martes, Miércoles, Jueves y Viernes (tarde) | ORIENTE | AMBATO |
+| SHELL | PASTAZA | Lunes en la tarde | ORIENTE | PUYO |
+| ALANGASI | PICHINCHA | Lunes a viernes (tarde) | SECUNDARIO | QUITO |
+| ALOAG | PICHINCHA | Lunes a viernes (tarde) | ESPECIAL | QUITO |
+| ALOASI | PICHINCHA | Lunes a viernes (tarde) | SECUNDARIO | QUITO |
+| AMAGUAÑA | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| ASCAZUBI | PICHINCHA | Lunes a viernes (tarde) | ESPECIAL | QUITO |
+| AYORA | PICHINCHA | Lunes a Viernes | ESPECIAL | TABACUNDO |
+| BICENTENARIO - REPLICA MONTUFAR | PICHINCHA | Lunes a viernes (tarde) | SECUNDARIO | QUITO |
+| CAJAS | PICHINCHA | LUNES Y JUEVES | ESPECIAL | TABACUNDO |
+| CALACALI | PICHINCHA | Lunes y Jueves | SECUNDARIO | QUITO |
+| CALDERON | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| CAYAMBE | PICHINCHA | Lunes a Viernes (Sabado hasta las 13:00) | PRINCIPAL | TABACUNDO |
+| CHECA | PICHINCHA | Lunes a viernes (tarde) | ESPECIAL | QUITO |
+| COLINAS DEL NORTE | PICHINCHA | Lunes a viernes (tarde) | ESPECIAL | QUITO |
+| CONOCOTO | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| CUMBAYA | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| CUZUBAMBA | PICHINCHA | Miércoles y Viernes | ESPECIAL | QUITO |
+| EL CHAUPI | PICHINCHA | Lunes | ESPECIAL | QUITO |
+| EL QUINCHE | PICHINCHA | Lunes a viernes (tarde) | ESPECIAL | QUITO |
+| GUANGOPOLO | PICHINCHA | Lunes a Viernes (Tarde) | ESPECIAL | QUITO |
+| GUAYLLABAMBA | PICHINCHA | Lunes a viernes (tarde) | ESPECIAL | QUITO |
+| JUAN MONTALVO | PICHINCHA | Lunes a Viernes | ESPECIAL | TABACUNDO |
+| LA ARMENIA | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| LA ROLDOS | PICHINCHA | Lunes a viernes (tarde) | ESPECIAL | QUITO |
+| LLANO CHICO | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| LLANO GRANDE | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| MACHACHI | PICHINCHA | Lunes a viernes (tarde) | SECUNDARIO | QUITO |
+| MEJÍA | PICHINCHA | Lunes a Viernes (Tarde) | ESPECIAL | QUITO |
+| MIRAVALLE | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| MITAD DEL MUNDO | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| MONJAS | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| NANEGALITO | PICHINCHA | Lunes y Jueves | ESPECIAL | QUITO |
+| NONO | PICHINCHA | Lunes | ESPECIAL | QUITO |
+| ORQUIDEAS | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| OTON | PICHINCHA | MIERCOLES Y VIERNES | ESPECIAL | TABACUNDO |
+| OTÓN | PICHINCHA | Lunes | ESPECIAL | QUITO |
+| PEDRO MONCAYO | PICHINCHA | Lunes a Viernes | ESPECIAL | TABACUNDO |
+| PEDRO V. MALDONADO | PICHINCHA | Lunes y Jueves | ESPECIAL | QUITO |
+| PIFO | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| PINTAG | PICHINCHA | Lunes a viernes (tarde) | SECUNDARIO | QUITO |
+| PISULI | PICHINCHA | Lunes a viernes (tarde) | ESPECIAL | QUITO |
+| PLANADA | PICHINCHA | Lunes a viernes (tarde) | ESPECIAL | QUITO |
+| POMASQUI | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| PUEMBO | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| PUERTO QUITO | PICHINCHA | Lunes y Jueves | ESPECIAL | QUITO |
+| PUSUQUI | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| QUITO | PICHINCHA | De Lunes a Viernes (Sabado de 09:00 a 14:00) (Desde machala 48 horas) | PRINCIPAL | QUITO - GUAYAQUIL |
+| RUMIPAMBA | PICHINCHA | Lunes a Viernes (Tarde) | ESPECIAL | QUITO |
+| RUMIÑAHUI | PICHINCHA | Lunes a Viernes (Tarde) | ESPECIAL | QUITO |
+| SAN ANTONIO DE PICHINCHA | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| SAN JOSE DE MORAN | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| SAN MIGUEL DE LOS BANCOS | PICHINCHA | Lunes y Jueves | ESPECIAL | QUITO |
+| SAN MIGUEL DE OYACOTO | PICHINCHA | Lunes a viernes (tarde) | SECUNDARIO | QUITO |
+| SAN RAFAEL | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| SANGOLQUI | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| TABABELA | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| TABACUNDO | PICHINCHA | Lunes a Viernes (Sabado hasta las 13:00) | ESPECIAL | QUITO |
+| TAMBILLO | PICHINCHA | Lunes a viernes (tarde) | SECUNDARIO | QUITO |
+| TUMBACO | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| TUPIGACHI | PICHINCHA | Lunes a Viernes | ESPECIAL | TABACUNDO |
+| UYUMBICHO | PICHINCHA | Lunes a viernes (tarde) | SECUNDARIO | QUITO |
+| VALLE DE LOS CHILLOS | PICHINCHA | Lunes a Viernes | SECUNDARIO | QUITO |
+| YARUQUI | PICHINCHA | Lunes a viernes (tarde) | SECUNDARIO | QUITO |
+| ZAMBISA | PICHINCHA | Lunes a viernes (tarde) | SECUNDARIO | QUITO |
+| ZAMBIZA | PICHINCHA | Lunes a Viernes (Tarde) | ESPECIAL | QUITO |
+| ANCON | SANTA ELENA | Viernes | ESPECIAL | GUAYAQUIL |
+| ANCONCITO | SANTA ELENA | Viernes | ESPECIAL | GUAYAQUIL |
+| AYANGUE | SANTA ELENA | Lunes | ESPECIAL | GUAYAQUIL |
+| BALLENITA | SANTA ELENA | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| CADEATE | SANTA ELENA | Lunes | ESPECIAL | GUAYAQUIL |
+| CAPAES | SANTA ELENA | Lunes | ESPECIAL | GUAYAQUIL |
+| EL TAMBO SANTA ELENA | SANTA ELENA | Viernes | ESPECIAL | GUAYAQUIL |
+| LA LIBERTAD | SANTA ELENA | Lunes a Viernes | PRINCIPAL | GUAYAQUIL |
+| LIBERTADOR BOLIVAR | SANTA ELENA | Lunes | ESPECIAL | GUAYAQUIL |
+| MANGLARALTO | SANTA ELENA | Lunes | ESPECIAL | GUAYAQUIL |
+| MAR BRAVO | SANTA ELENA | Viernes | ESPECIAL | GUAYAQUIL |
+| MONTAÑITA | SANTA ELENA | Lunes | ESPECIAL | GUAYAQUIL |
+| MONTEVERDE | SANTA ELENA | Lunes | ESPECIAL | GUAYAQUIL |

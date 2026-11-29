@@ -10,6 +10,12 @@ interface ChatMessageProps {
 
 /** Author chip for outbound messages: "IA" badge or the operator's name. */
 function OutboundAuthor({ message }: { message: MessageRow }) {
+  // Typed by a person on the business phone (coexistence): no app user.
+  if (message.meta?.origin === "business_app") {
+    return (
+      <span className="text-[10px] text-muted-foreground">Desde el teléfono</span>
+    );
+  }
   // AI-generated when there is no human sender.
   if (!message.sender_user_id) {
     return (

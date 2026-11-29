@@ -25,8 +25,13 @@ const unused = async () => {
   throw new Error("not expected in this test");
 };
 let inboundCalls = 0;
+const echoCalls: Array<{ workspaceId: string; echo: Record<string, unknown> }> = [];
 mock.module("@/features/inbox/services/normalizer.ts", {
   exports: {
+    processOutboundEcho: async (workspaceId: string, echo: Record<string, unknown>) => {
+      echoCalls.push({ workspaceId, echo });
+      return { conversationId: "conv_1", inserted: true, aiDisabled: true };
+    },
     processInbound: async () => {
       inboundCalls++;
       return {
@@ -79,6 +84,9 @@ mock.module("@/features/inbox/services/country-code.ts", {
       return "52";
     },
   },
+});
+mock.module("@/features/inbox/services/auto-resume.ts", {
+  exports: { resumeAiIfPhoneIdle: async () => false },
 });
 // after() needs a request scope; here it just runs the callback.
 const afterTasks: Array<Promise<unknown>> = [];
@@ -252,4 +260,60 @@ test("bare digits with the workspace's code are enforced; a + number never needs
   await inbound("+15550000000", { type: "reaction", reaction: { emoji: "👍" } });
   assert.deepEqual(countryCodeCalls, [], "no business_info read on the common path");
   await settled();
+});
+
+function phoneReply(type: string, from = "+15550000000") {
+  return signedPost({
+    type,
+    createTime: "2026-11-28T10:00:00.000Z",
+    whatsappMessage: {
+      id: "yc_app_1",
+      wamid: "wamid.app.1",
+      from,
+      to: "+5215512345678",
+      type: "text",
+      text: { body: "ya te atiendo" },
+      status: "sent",
+    },
+  });
+}
+
+test("a reply typed on the phone is recorded and hands the thread to the person", async () => {
+  for (const type of ["whatsapp.smb.message.echoes", "whatsapp.smb.message.created"]) {
+    echoCalls.length = 0;
+    inboundCalls = 0;
+    batchCalls = 0;
+    const res = await phoneReply(type);
+    assert.equal(res.status, 200, type);
+    assert.equal((await res.json()).aiDisabled, true, type);
+    assert.equal(echoCalls.length, 1, type);
+    assert.equal(echoCalls[0].workspaceId, "ws_1");
+    assert.equal(echoCalls[0].echo.to, "+5215512345678");
+    assert.equal(echoCalls[0].echo.wamid, "wamid.app.1");
+    assert.equal(echoCalls[0].echo.text, "ya te atiendo");
+    assert.equal(inboundCalls, 0, "never treated as a customer message");
+    assert.equal(batchCalls, 0, "starts no agent turn");
+  }
+});
+
+test("a phone reply from another number is ignored", async () => {
+  echoCalls.length = 0;
+  const res = await phoneReply("whatsapp.smb.message.echoes", "+15559999999");
+  assert.equal((await res.json()).ignored, "destination_mismatch");
+  assert.equal(echoCalls.length, 0);
+});
+
+test("synced history and badly signed phone replies change nothing", async () => {
+  echoCalls.length = 0;
+  await phoneReply("whatsapp.smb.history");
+  assert.equal(echoCalls.length, 0);
+  const res = await POST(
+    new NextRequest("http://localhost/api/webhooks/ycloud?wsid=ws_1", {
+      method: "POST",
+      body: JSON.stringify({ type: "whatsapp.smb.message.echoes", whatsappMessage: {} }),
+      headers: { "content-type": "application/json", "YCloud-Signature": "t=1,s=00" },
+    }),
+  );
+  assert.equal(res.status, 401);
+  assert.equal(echoCalls.length, 0);
 });

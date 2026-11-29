@@ -3,8 +3,10 @@ import { createClient as createSbClient } from "@supabase/supabase-js";
 import {
   verifyYCloudSignature,
   parseInbound,
+  parseOutboundEcho,
 } from "@/features/inbox/services/ycloud-webhook-handler";
-import { processInbound } from "@/features/inbox/services/normalizer";
+import { processInbound, processOutboundEcho } from "@/features/inbox/services/normalizer";
+import { resumeAiIfPhoneIdle } from "@/features/inbox/services/auto-resume";
 import { checkRateLimits } from "@/features/inbox/services/cost-tracker";
 import {
   hasTimeToClaim,
@@ -174,6 +176,31 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       return NextResponse.json({ received: true });
     }
 
+    // Coexistence: someone answered from the phone. Record it and hand the
+    // conversation to them so the agent doesn't talk over them. These events
+    // carry no inbound `to`, so they need the ?wsid URL the app shows.
+    const echo = parseOutboundEcho(body);
+    if (echo) {
+      const configured = phoneString(ws.config?.phone_number);
+      const countryCode =
+        configured && !internationalDigits(configured)
+          ? await workspaceCountryCode(supabase, ws.workspace_id)
+          : undefined;
+      if (
+        checkDestination(ws.config?.phone_number, echo.workspacePhone, countryCode) ===
+        "mismatch"
+      ) {
+        return NextResponse.json({ received: true, ignored: "destination_mismatch" });
+      }
+      const result = await processOutboundEcho(ws.workspace_id, echo);
+      return NextResponse.json({
+        received: true,
+        echo: true,
+        recorded: result.inserted,
+        aiDisabled: result.aiDisabled,
+      });
+    }
+
     const normalized = parseInbound(body);
     if (!normalized) {
       return NextResponse.json({ received: true });
@@ -292,7 +319,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
 
     // AI is toggled off — still fetch the media so the human agent sees it.
-    if (!conversation.ai_enabled) {
+    // A chat silenced by a reply from the phone comes back to the agent when
+    // the customer writes after two quiet hours.
+    if (
+      !conversation.ai_enabled &&
+      !(await resumeAiIfPhoneIdle(supabase, workspaceId, conversation.id))
+    ) {
       if (mediaJob) after(mediaJob);
       return NextResponse.json({ received: true, ai: false });
     }

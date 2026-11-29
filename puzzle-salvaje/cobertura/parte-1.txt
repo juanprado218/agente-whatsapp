@@ -1,0 +1,130 @@
+# Cobertura LAAR Courier (cobro contra entrega)
+
+Fuente: archivo COBERTURA_Y_DIRECTORIO_ACTUALIZADO_JUNIO_2023 (hoja Cobertura FEBRERO 2023). 413 localidades, ordenadas por provincia.
+
+**Cómo leerla:** si la ciudad o parroquia del cliente está en esta lista, tiene **cobro contra entrega** con LAAR. La columna *Trayecto* indica el tipo de ruta:
+- **PRINCIPAL / SECUNDARIO:** entregas de lunes a viernes; aplica el plazo normal de 2 a 3 días hábiles.
+- **ESPECIAL / ORIENTE:** la mensajería solo entrega los días indicados en la columna *Días de entrega*; el plazo puede ser mayor. Infórmalo al cliente con transparencia.
+- **GALAPAGOS:** no ofrezcas plazos ni cobro contra entrega sin consultar al administrador.
+
+Si la localidad **no aparece**, no supongas: avisa al administrador (puede ir por Servientrega con pago por transferencia).
+
+| Ciudad | Provincia | Días de entrega | Trayecto | Regional |
+|---|---|---|---|---|
+| BAÑOS | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| CHAULLABAMBA | AZUAY | Lunes a Viernes | ESPECIAL | CUENCA |
+| CHECA (JIDCAY) | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| CHIQUINTAD | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| CHORDELEG | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| CUENCA | AZUAY | De Lunes a Viernes (Sabado de 09:00 a 12:00) | PRINCIPAL | QUITO - GUAYAQUIL |
+| CUMBE | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| FIRMA | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| GIRON | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| GUALACEO | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| LLACAO | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| NULTI | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| OÑA | AZUAY | Sábados | ESPECIAL | CUENCA |
+| PACCHA | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| PAUTE | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| PONCE ENRIQUEZ | AZUAY | Lunes y Miércoles (Enviar con 48 horas desde Quito) | ESPECIAL | NARANJAL |
+| RICAURTE | AZUAY | Lunes a Viernes | ESPECIAL | CUENCA |
+| SAN FERNANDO | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| SAN JOAQUÍN | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| SAN JUAN CUENCA | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| SANTA ISABEL | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| SARAGURO | AZUAY | Lunes (Lo que arriba con 24 horas de anticipación a Loja) | ESPECIAL | LOJA |
+| SAYAUSI | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| SIDCAY | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| SIG SIG | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| SIMÓN BOLÍVAR (CAB. EN GAÑANZOL) | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| SININCAY | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| SOSUDEL | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| TARQUI CUENCA | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| TOMEBAMBA | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| TURI | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| VICTORIA DEL PORTETE (IRQUIS) | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| YUNGUILLA | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| ZHAGLLI (SHAGLLI) | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| ZONA FRANCA | AZUAY | 72 horas | ESPECIAL | CUENCA |
+| GUARANDA | BOLÍVAR | De Lunes a Viernes | PRINCIPAL | AMBATO |
+| SALINAS DE GUARANDA | BOLÍVAR | Martes y Jueves (tarde) | ESPECIAL | AMBATO |
+| SAN JOSE DE CHIMBO | BOLÍVAR | Lunes, miercoles y viernes(tarde) | ESPECIAL | AMBATO |
+| SAN MIGUEL DE BOLIVAR | BOLÍVAR | Lunes, miercoles y viernes(tarde) | ESPECIAL | AMBATO |
+| BOLIVAR | CARCHI | Martes Y Viernes (mañana), enviar con 48 horas de anticipacion | ESPECIAL | TULCÁN |
+| EL ANGEL | CARCHI | Martes Y Viernes (mañana), enviar con 48 horas de anticipacion | ESPECIAL | TULCÁN |
+| HUACA | CARCHI | Martes Y Viernes (mañana), enviar con 48 horas de anticipacion | ESPECIAL | TULCÁN |
+| JULIO ANDRADE | CARCHI | Martes Y Viernes (mañana), enviar con 48 horas de anticipacion | ESPECIAL | TULCÁN |
+| SAN GABRIEL | CARCHI | Martes Y Viernes (mañana), enviar con 48 horas de anticipacion | ESPECIAL | TULCÁN |
+| TULCAN | CARCHI | Lunes, miercoles, jueves y viernes (Tarde), De Gye, Sierra Centro y Sur con 48 horas de anticipacion | PRINCIPAL | QUITO - IBARRA |
+| AZOGUES | CAÑAR | Lunes a viernes | PRINCIPAL | CUENCA |
+| BIBLIAN | CAÑAR | Lunes, Miercoles y Viernes (En la tarde) | ESPECIAL | AZOGUES |
+| CAÑAR | CAÑAR | Lunes, Jueves (En la tarde) | ESPECIAL | AZOGUES |
+| EL TAMBO | CAÑAR | Lunes (En la tarde) | ESPECIAL | AZOGUES |
+| ALAUSI | CHIMBORAZO | Lunes ( Tarde) | ESPECIAL | RIOBAMBA |
+| CAJABAMBA | CHIMBORAZO | Lunes, miercoles y viernes (Tarde) | ESPECIAL | RIOBAMBA |
+| CHAMBO | CHIMBORAZO | Miercoles | ESPECIAL | RIOBAMBA |
+| CHUNCHI | CHIMBORAZO | Lunes ( Tarde) | ESPECIAL | RIOBAMBA |
+| COLTA | CHIMBORAZO | Lunes y Miercoles ( Tarde) | ESPECIAL | RIOBAMBA |
+| CUMANDA CHIMBORAZO | CHIMBORAZO | Lunes | ESPECIAL | RIOBAMBA |
+| GUAMOTE | CHIMBORAZO | Lunes y Miercoles ( Tarde) | ESPECIAL | RIOBAMBA |
+| GUANO | CHIMBORAZO | Martes y jueves | ESPECIAL | RIOBAMBA |
+| LICAN | CHIMBORAZO | Lunes y Miercoles ( Tarde) | ESPECIAL | RIOBAMBA |
+| RIOBAMBA | CHIMBORAZO | De Lunes a Viernes (Sabado de 09:00 a 14:00) | PRINCIPAL | QUITO - GUAYAQUIL |
+| YARUQUIES | CHIMBORAZO | Viernes | ESPECIAL | RIOBAMBA |
+| BELISARIO QUEVEDO | COTOPAXI | Lunes, martes, meircoles y viernes | ESPECIAL | LATACUNGA |
+| EL MORAL | COTOPAXI | Martes, Jueves | ESPECIAL | QUEVEDO |
+| GUAYTACAMA | COTOPAXI | Jueves | ESPECIAL | LATACUNGA |
+| LA MANA | COTOPAXI | Martes, Jueves | ESPECIAL | QUEVEDO |
+| LASSO | COTOPAXI | Jueves | ESPECIAL | LATACUNGA |
+| LATACUNGA | COTOPAXI | De Lunes a Viernes (Sabado de 09:00 a 14:00) | PRINCIPAL | QUITO - GUAYAQUIL-CUENCA |
+| MULALAO | COTOPAXI | Jueves | ESPECIAL | LATACUNGA |
+| MULALO | COTOPAXI | Jueves | ESPECIAL | LATACUNGA |
+| PASTOCALLE | COTOPAXI | Jueves | ESPECIAL | LATACUNGA |
+| PUJILI | COTOPAXI | Lunes | ESPECIAL | LATACUNGA |
+| SALCEDO | COTOPAXI | Lunes, martes, meircoles y viernes | ESPECIAL | LATACUNGA |
+| SAN BUENAVENTURA -BELLAVISTA. | COTOPAXI | Lunes y Jueves | ESPECIAL | LATACUNGA |
+| SAQUISILI | COTOPAXI | Lunes | ESPECIAL | LATACUNGA |
+| TANICUCHCHI | COTOPAXI | Jueves | ESPECIAL | LATACUNGA |
+| TANICUCHI | COTOPAXI | Jueves | ESPECIAL | LATACUNGA |
+| ARENILLAS | EL ORO | Miercoles y Viernes, (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| EL CAMBIO | EL ORO | Miercoles y Viernes (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| EL GUABO | EL ORO | Miercoles y Viernes (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| HUAQUILLAS | EL ORO | Martes, Miercoles, Jueves y Viernes, (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| LA AVANZADA | EL ORO | Lunes y Jueves, (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| LA IBERIA | EL ORO | Miercoles y Viernes (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| LA PEAÑA | EL ORO | Lunes, Miercoles y Viernes, (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| LOMA DE FRANCO | EL ORO | Lunes, Miércoles y Viernes, (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| MACHALA | EL ORO | De Lunes a Viernes (Sabado de 09:00 a 12:00) (48 horas Los Centros Comerciales) | PRINCIPAL | GUAYAQUIL-QUITO |
+| PASAJE | EL ORO | Lunes, Miercoles y Viernes, (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| PIÑAS | EL ORO | Lunes y Jueves (Previo envío 48 horas) a nivel nacional | ESPECIAL | MACHALA |
+| PORTOVELO | EL ORO | Lunes y Jueves, (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| PUERTO BOLIVAR | EL ORO | Lunes a Viernes (En la tarde) | ESPECIAL | MACHALA |
+| SANTA ROSA | EL ORO | Lunes, Martes, Jueves, (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| ZARUMA | EL ORO | Lunes y Jueves, (Previo envío 48 horas ) a nivel nacional | ESPECIAL | MACHALA |
+| ATACAMES | ESMERALDAS | Lunes (tarde) | ESPECIAL | ESMERALDAS |
+| ESMERALDAS | ESMERALDAS | De Lunes a Viernes (Sabado de 09:00 a 14:00) | PRINCIPAL | SANTO DOMINGO |
+| QUININDE | ESMERALDAS | De Lunes a Viernes (Sabado de 09:00 a 14:00) | ESPECIAL | SANTO DOMINGO |
+| TACHINA | ESMERALDAS | Martes y jueves | ESPECIAL | ESMERALDAS |
+| TONSUPA | ESMERALDAS | Lunes (tarde) | ESPECIAL | ESMERALDAS |
+| VICHE | ESMERALDAS | Lunes | ESPECIAL | QUININDE |
+| PUERTO AYORA (SUJETO A DISPONIBILIDAD AEREA) | GALAPAGOS | De 72 a 96 horas (De acuerdoa disponibilidad aérea) | GALAPAGOS | GUAYAQUIL |
+| SAN CRISTOBAL (SUJETO A DISPONIBILIDAD AEREA) | GALAPAGOS | De 72 a 96 horas (De acuerdoa disponibilidad aérea) | GALAPAGOS | GUAYAQUIL |
+| SANTA CRUZ (SUJETO A DISPONIBILIDAD AEREA) | GALAPAGOS | De 72 a 96 horas (De acuerdoa disponibilidad aérea) | GALAPAGOS | GUAYAQUIL |
+| BALAO | GUAYAS | Martes y Jueves (Enviar con 48 horas desde Quito) | ESPECIAL | NARANJAL |
+| BALZAR | GUAYAS | Martes y Jueves | ESPECIAL | GUAYAQUIL |
+| BASE TAURA | GUAYAS | Lunes, Miércoles, Viernes | ESPECIAL | GUAYAQUIL |
+| BOCA DE CAÑA | GUAYAS | Lunes, miércoles, Viernes | ESPECIAL | GUAYAQUIL |
+| BOLICHE | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| BUCAY | GUAYAS | Lunes | ESPECIAL | GUAYAQUIL |
+| CERECITA | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| CHIVERIA | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| CHONGON | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| COLORADAL | GUAYAS | Martes y Jueves | ESPECIAL | GUAYAQUIL |
+| CUMANDA | GUAYAS | Lunes | ESPECIAL | GUAYAQUIL |
+| CUMANDA MILAGRO | GUAYAS | Lunes | ESPECIAL | GUAYAQUIL |
+| DATA DE PLAYAS | GUAYAS | Lunes, Miércoles y Viernes | ESPECIAL | GUAYAQUIL |
+| DAULE | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| DURAN | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| EL DESEO | GUAYAS | Lunes | ESPECIAL | GUAYAQUIL |
+| EL TRIUNFO | GUAYAS | Lunes, Miércoles y Viernes | ESPECIAL | GUAYAQUIL |
+| ELOY ALFARO - DURÁN | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |

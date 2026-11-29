@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { performance } from "node:perf_hooks";
 import { inboundContentText } from "./inbound-content";
+import type { OutboundEcho } from "./kapso-webhook-handler";
 
 /**
  * Verifies a YCloud webhook signature.
@@ -214,6 +215,60 @@ export function parseInbound(body: unknown): NormalizedInbound | null {
       mediaId,
       mediaMime,
       mediaFilename,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Events for messages a person sent from the WhatsApp Business app (coexistence). */
+const ECHO_EVENTS = new Set([
+  "whatsapp.smb.message.echoes",
+  "whatsapp.smb.message.created",
+]);
+
+export interface YCloudEcho extends OutboundEcho {
+  /** The business number the message was sent from */
+  workspacePhone: string;
+}
+
+/**
+ * Parses a reply sent by hand from the phone. YCloud may deliver both events for
+ * one message; they share the wamid, which is what deduplicates them.
+ * Returns null for anything else, including history backfills
+ * (whatsapp.smb.history), which are not live activity.
+ */
+export function parseOutboundEcho(body: unknown): YCloudEcho | null {
+  try {
+    if (typeof body !== "object" || body === null) return null;
+    const event = body as Record<string, unknown>;
+    if (typeof event.type !== "string" || !ECHO_EVENTS.has(event.type)) return null;
+
+    const message = event.whatsappMessage;
+    if (typeof message !== "object" || message === null) return null;
+    const m = message as Record<string, unknown>;
+    const { wamid, from, to } = m;
+    if (typeof wamid !== "string" || !wamid) return null;
+    if (typeof from !== "string" || !from) return null;
+    if (typeof to !== "string" || !to) return null;
+
+    const msgType = typeof m.type === "string" ? m.type : "unknown";
+    const content = m[msgType] as Record<string, unknown> | undefined;
+    const raw = msgType === "text" ? content?.body : content?.caption;
+    const text = typeof raw === "string" && raw.trim() ? raw : "[Multimedia]";
+
+    const createTime = [m.sendTime, m.createTime, event.createTime].find(
+      (v): v is string => typeof v === "string",
+    );
+
+    return {
+      workspacePhone: from,
+      to,
+      wamid,
+      type: toMessageType(msgType),
+      text,
+      createTime: createTime ?? new Date().toISOString(),
+      phoneNumberId: null,
     };
   } catch {
     return null;

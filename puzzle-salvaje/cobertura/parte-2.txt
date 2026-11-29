@@ -1,0 +1,123 @@
+# Cobertura LAAR contra entrega (continuación)
+
+| Ciudad | Provincia | Días de entrega | Trayecto | Regional |
+|---|---|---|---|---|
+| GENERAL VERNAZA | GUAYAS | Lunes, miércoles y viernes | ESPECIAL | GUAYAQUIL |
+| GENERAL VILLAMIL (PLAYAS) | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| GUAYAQUIL | GUAYAS | De Lunes a Viernes (Sabado de 09:00 a 12:00) | PRINCIPAL | QUITO - GUAYAQUIL |
+| INGENIO SAN CARLOS | GUAYAS | Lunes, miércoles, viernes | ESPECIAL | GUAYAQUIL |
+| ISIDRO AYORA | GUAYAS | Lunes, miércoles y viernes | ESPECIAL | GUAYAQUIL |
+| JUJAN | GUAYAS | Lunes | ESPECIAL | BABAHOYO |
+| KM 26 - VIRGEN DE FÁTIMA | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| KM 26 VIA DURAN TAMBO | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| LA MARAVILLA | GUAYAS | Lunes, miércoles y viernes | ESPECIAL | GUAYAQUIL |
+| LA PUNTILLA | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| LA TRONCAL | GUAYAS | Lunes, Miércoles y Viernes | ESPECIAL | GUAYAQUIL |
+| LAS ANIMAS | GUAYAS | Martes y Jueves | ESPECIAL | GUAYAQUIL |
+| LAUREL | GUAYAS | Martes y Jueves | ESPECIAL | GUAYAQUIL |
+| LIMONAL | GUAYAS | Martes y Jueves | ESPECIAL | GUAYAQUIL |
+| LOMAS DE SARGENTILLO | GUAYAS | Lunes, miércoles y viernes | ESPECIAL | GUAYAQUIL |
+| LORENZO DE GARAICOA | GUAYAS | Lunes | ESPECIAL | GUAYAQUIL |
+| LOS TINTOS | GUAYAS | Lunes, miércoles y viernes | ESPECIAL | GUAYAQUIL |
+| MANUEL J. CALLE | GUAYAS | Lunes, Miércoles y Viernes | ESPECIAL | GUAYAQUIL |
+| MARCELINO MARIDUEÑA | GUAYAS | Lunes, Miércoles y Viernes | ESPECIAL | GUAYAQUIL |
+| MARISCAL SUCRE | GUAYAS | Lunes | ESPECIAL | GUAYAQUIL |
+| MATILDE ESTHER | GUAYAS | Lunes | ESPECIAL | GUAYAQUIL |
+| MILAGRO | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| NARANJAL | GUAYAS | Lunes a Viernes (Enviar con 48 horas desde Quito) | ESPECIAL | GUAYAQUIL |
+| NARANJITO | GUAYAS | Martes, Miércoles, Jueves y Viernes | ESPECIAL | GUAYAQUIL |
+| NOBOL | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| PALESTINA | GUAYAS | Martes y Jueves | ESPECIAL | GUAYAQUIL |
+| PEDRO CARBO | GUAYAS | Lunes, miércoles y viernes | ESPECIAL | GUAYAQUIL |
+| PETRILLO | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| PLAYAS | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| POSORJA | GUAYAS | Miércoles y Viernes | ESPECIAL | GUAYAQUIL |
+| PROGRESO | GUAYAS | Miércoles y Viernes | ESPECIAL | GUAYAQUIL |
+| PUENTE LUCIA | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| PUERTO INCA | GUAYAS | Viernes y sábado (Enviar con 48 horas desde Quito) | ESPECIAL | NARANJAL |
+| ROBERTO ASTUDILLO | GUAYAS | Lunes, Miércoles y Viernes | ESPECIAL | GUAYAQUIL |
+| SABANILLA | GUAYAS | Lunes, miércoles y viernes | ESPECIAL | GUAYAQUIL |
+| SALITRE | GUAYAS | Lunes, miércoles y viernes | ESPECIAL | GUAYAQUIL |
+| SAMBORONDON | GUAYAS | Lunes, miércoles y viernes | ESPECIAL | GUAYAQUIL |
+| SAMBORONDON (PUEBLO) | GUAYAS | Lunes, miércoles, Viernes | ESPECIAL | GUAYAQUIL |
+| SANTA LUCIA | GUAYAS | Martes y Jueves | ESPECIAL | GUAYAQUIL |
+| SIMON BOLIVAR | GUAYAS | Lunes | ESPECIAL | GUAYAQUIL |
+| TARIFA | GUAYAS | Lunes, miércoles y viernes | ESPECIAL | GUAYAQUIL |
+| TENGUEL | GUAYAS | Lunes y Miércoles (Enviar con 48 horas desde Quito) | ESPECIAL | NARANJAL |
+| VIRGEN DE FÁTIMA KM 26 | GUAYAS | Lunes a Viernes | ESPECIAL | GUAYAQUIL |
+| YAGUACHI | GUAYAS | De Martes a Viernes | ESPECIAL | GUAYAQUIL |
+| VELASCO IBARRA (EL EMPALME) | Guayas | Lunes, Miércoles | ESPECIAL | QUEVEDO |
+| ANDRADE MARIN | IMBABURA | Lunes a viernes | SECUNDARIO | ATUNTAQUI |
+| ANTONIO ANTE | IMBABURA | Lunes a viernes | SECUNDARIO | ATUNTAQUI |
+| ATUNTAQUI | IMBABURA | Lunes a Viernes (Sabado hasta las 13) | SECUNDARIO | QUITO |
+| CANANVALLE - MILAGRO | IMBABURA | Lunes y juves - mañana | ESPECIAL | IBARRA |
+| CARANQUI | IMBABURA | Lunes a viernes - en la mañana (Parque de Caranqui) 48h desde Guayaquil | ESPECIAL | IBARRA |
+| CHALTURA | IMBABURA | Lunes a viernes | SECUNDARIO | ATUNTAQUI |
+| CHORLAVI | IMBABURA | Lunes a viernes | SECUNDARIO | IBARRA |
+| COTACACHI | IMBABURA | Lunes a viernes (mañana) | ESPECIAL | OTAVALO |
+| GONZALEZ SUAREZ | IMBABURA | Martes y jueves | ESPECIAL | OTAVALO |
+| IBARRA | IMBABURA | Lunes a Viernes (Sabado hasta las 13) | PRINCIPAL | QUITO |
+| MIRA | IMBABURA | Lunes (mañana) | ESPECIAL | ATUNTAQUI |
+| NATABUELA | IMBABURA | Lunes a viernes | SECUNDARIO | ATUNTAQUI |
+| OTAVALO | IMBABURA | Lunes a Viernes (Sabado hasta las 13) | PRINCIPAL | QUITO - GUAYAQUIL |
+| PEGUCHE | IMBABURA | Martes y jueves | ESPECIAL | OTAVALO |
+| PERUGACHI | IMBABURA | Martes y jueves | ESPECIAL | OTAVALO |
+| PIMAMPIRO | IMBABURA | Miercoles (mañana), enviar con 48 horas de anticipación | ESPECIAL | ATUNTAQUI |
+| QUIROGA OTAVALO | IMBABURA | Lunes a viernes (mañana) | ESPECIAL | OTAVALO |
+| SAN ANTONIO DE IBARRA | IMBABURA | Lunes a viernes | SECUNDARIO | ATUNTAQUI |
+| SAN JOSE | IMBABURA | Lunes a viernes | SECUNDARIO | ATUNTAQUI |
+| SAN LUIS | IMBABURA | Lunes a viernes | SECUNDARIO | ATUNTAQUI |
+| SAN MIGUEL DE IBARRA | IMBABURA | Lunes a Viernes | SECUNDARIO | ATUNTAQUI |
+| SAN PABLO IMBABURA | IMBABURA | Martes y jueves | ESPECIAL | OTAVALO |
+| SAN ROQUE | IMBABURA | Lunes a viernes | ESPECIAL | OTAVALO |
+| SANTA BERTHA | IMBABURA | Lunes a viernes | SECUNDARIO | ATUNTAQUI |
+| TIERRA BLANCA | IMBABURA | Lunes a viernes | SECUNDARIO | ATUNTAQUI |
+| URCUQUI | IMBABURA | Lunes (En la tarde) | ESPECIAL | IBARRA |
+| YAGUARCOCHA - ADUANA | IMBABURA | Martes y jueves (La principal y Aduana) | SECUNDARIO | ATUNTAQUI |
+| CALVAS | LOJA | Miércoles, Viernes (Lo que arriba con 24 horas de anticipación a Loja) | ESPECIAL | LOJA |
+| CARIAMANGA (CALVAS) | LOJA | Miércoles y Viernes (Lo que arriba con 24 horas de anticipación a Loja) | ESPECIAL | LOJA |
+| CATACOCHA (PALTAS) | LOJA | Martes y jueves (La paquetería que arribo a Loja hasta el Jueves) | ESPECIAL | LOJA |
+| CATAMAYO | LOJA | Martes a viernes (Lo que arriba con 24 horas de anticipación a Loja) | ESPECIAL | LOJA |
+| CELICA | LOJA | Martes y jueves (La paquetería que arribo a Loja hasta el Jueves) | ESPECIAL | LOJA |
+| GONZANAMA | LOJA | Miércoles y Viernes (Lo que arriba con 24 horas de anticipación a Loja) | ESPECIAL | LOJA |
+| LOJA | LOJA | Lunes a Viernes POR LA TARDE | PRINCIPAL | CUENCA |
+| MACARA | LOJA | Miércoles y viernes (La paquetería que arribo a Loja hasta el viernes) | ESPECIAL | LOJA |
+| MALACATOS | LOJA | Lunes (Lo que arriba con 24 horas de anticipación a Loja) | ESPECIAL | LOJA |
+| PALTAS | LOJA | Viernes (Lo que arriba con 24 horas de anticipación a Loja) | ESPECIAL | LOJA |
+| SAN LUCAS | LOJA | Lunes (Lo que arriba con 24 horas de anticipación a Loja) | ESPECIAL | LOJA |
+| SAN PEDRO DE LA BENDITA | LOJA | Miércoles, Viernes (Lo que arriba con 24 horas de anticipación a Loja) | ESPECIAL | LOJA |
+| SAN PEDRO DE VILCABAMBA | LOJA | Lunes (Lo que arriba con 24 horas de anticipación a Loja) | ESPECIAL | LOJA |
+| VILCABAMBA | LOJA | Lunes (Lo que arriba con 24 horas de anticipación a Loja) | ESPECIAL | LOJA |
+| BABA | LOS RÍOS | Lunes,miércoles, jueves y viernes | ESPECIAL | BABAHOYO |
+| BABAHOYO | LOS RÍOS | De Lunes a Viernes (Sabado de 09:00 a 12:00) (desde Cuenca solo documentos 48 horas) | PRINCIPAL | GUAYAQUIL, QUITO |
+| BUENA FE | LOS RÍOS | Lunes, Miércoles | ESPECIAL | QUEVEDO |
+| CALUMA | LOS RÍOS | Martes, miércoles, jueves y Viernes (EN CASO DE INUNDACIONES DE 24 A 48 HORAS ADICIONALES) | ESPECIAL | BABAHOYO |
+| CATARAMA | LOS RÍOS | Martes, miércoles, jueves y Viernes | ESPECIAL | BABAHOYO |
+| ECHEANDIA | LOS RÍOS | Jueves | ESPECIAL | BABAHOYO |
+| EL EMPALME | LOS RÍOS | Lunes, Miércoles | ESPECIAL | QUEVEDO |
+| GUARE | LOS RÍOS | Lunes, miércoles, jueves, viernes | ESPECIAL | BABAHOYO |
+| ISLA BEJUCAL | LOS RÍOS | Lunes,miércoles, jueves y viernes | ESPECIAL | BABAHOYO |
+| LA JULIA | LOS RÍOS | Martes, miércoles, jueves, viernes | ESPECIAL | BABAHOYO |
+| MOCACHE | LOS RÍOS | Viernes | ESPECIAL | QUEVEDO |
+| MONTALVO | LOS RÍOS | Martes, miércoles, jueves y Viernes (EN CASO DE INUNDACIONES DE 24 A 48 HORAS ADICIONALES) | ESPECIAL | BABAHOYO |
+| PALENQUE | LOS RÍOS | Lunes | ESPECIAL | BABAHOYO |
+| PUEBLO VIEJO | LOS RÍOS | Martes, miércoles, jueves y Viernes | ESPECIAL | BABAHOYO |
+| QUEVEDO | LOS RÍOS | De Lunes a Viernes (Sabado de 09:00 a 12:00) (desde Cuenca 48 horas) | PRINCIPAL | GUAYAQUIL, QUITO |
+| QUINSALOMA | LOS RÍOS | Viernes | ESPECIAL | QUEVEDO |
+| RICAURTE LOS RIOS | LOS RÍOS | Martes, miércoles, jueves y Viernes | ESPECIAL | BABAHOYO |
+| SAN CAMILO | LOS RÍOS | Lunes a Viernes | ESPECIAL | QUEVEDO |
+| SAN CARLOS | LOS RÍOS | Viernes | ESPECIAL | QUEVEDO |
+| SAN JUAN BABAHOYO | LOS RÍOS | Martes, miércoles, jueves y Viernes | ESPECIAL | BABAHOYO |
+| TRES POSTES | LOS RÍOS | Lunes | ESPECIAL | BABAHOYO |
+| VALENCIA | LOS RÍOS | Martes, Jueves | ESPECIAL | QUEVEDO |
+| VENTANAS | LOS RÍOS | Martes, miércoles, jueves y Viernes | ESPECIAL | BABAHOYO |
+| VINCES | LOS RÍOS | Lunes,miércoles, jueves y viernes | ESPECIAL | BABAHOYO |
+| LA ESPERANZA | Los Ríos | Martes, Jueves | ESPECIAL | QUEVEDO |
+| LA UNIÓN (VALENCIA) | Los Ríos | Martes, Jueves | ESPECIAL | QUEVEDO |
+| SAN JACINTO DE BUENA FE | Los Ríos | Lunes, Miércoles | ESPECIAL | QUEVEDO |
+| PICHINCHA MANABÍ | MANABI | Lunes | ESPECIAL | QUEVEDO |
+| 24 DE MAYO | MANABÍ | Lunes (en la mañana) y miércoles (En la tarde) | ESPECIAL | PORTOVIEJO |
+| ALAHUELA | MANABÍ | Martes y Jueves (En la tarde) | ESPECIAL | PORTOVIEJO |
+| BAHIA DE CARAQUEZ | MANABÍ | Martes, miércoles, Jueves, Viernes | PRINCIPAL | SANTO DOMINGO |
+| CALCETA | MANABÍ | LUNES , MIÉRCOLES Y VIERNES (EN LA TARDE) | SECUNDARIO | SANTO DOMINGO |
+| CALDERON DE PORTOVIEJO | MANABÍ | Martes y Jueves(En la tarde) | ESPECIAL | PORTOVIEJO |
