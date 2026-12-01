@@ -29,6 +29,7 @@ import {
   listKbSourceLinks,
   formatKbReferenceLinks,
 } from "./kb-service";
+import { loadCoverage, applyCoverage } from "./coverage-context";
 import { enforceCostPolicy, buildCostAwareSystemPrompt } from "./cost-enforcer";
 import {
   getConversationHistory,
@@ -922,7 +923,7 @@ export async function processNextBatch(): Promise<ProcessBatchResult> {
     // The active agent (if any) selects its mode-scoped published prompt; the
     // resolver falls back to the global prompt when there is no active agent.
     const activeAgent = await getActiveAgent(batch.workspace_id);
-    const [resolvedPrompt, businessInfo, kbResults, kbLinks] =
+    const [resolvedPrompt, businessInfo, kbHits, kbLinks, coverageTable] =
       await Promise.all([
         resolveSystemPrompt(
           batch.workspace_id,
@@ -939,10 +940,14 @@ export async function processNextBatch(): Promise<ProcessBatchResult> {
           return [];
         }),
         listKbSourceLinks(batch.workspace_id),
+        loadCoverage(batch.workspace_id),
       ]);
 
+    // Coverage tables only go in when the turn is about a place.
+    const coverage = applyCoverage(coverageTable, kbHits, mergedText, history);
     const kbContext = [
-      formatKbContext(kbResults),
+      formatKbContext(coverage.results),
+      coverage.block,
       formatKbReferenceLinks(kbLinks),
     ]
       .filter(Boolean)

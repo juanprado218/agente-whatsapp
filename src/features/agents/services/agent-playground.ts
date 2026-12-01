@@ -16,6 +16,7 @@ import {
   listKbSourceLinks,
   formatKbReferenceLinks,
 } from "@/features/inbox/services/kb-service";
+import { loadCoverage, applyCoverage } from "@/features/inbox/services/coverage-context";
 import {
   getBusinessInfo,
   buildBusinessInfoContext,
@@ -280,14 +281,22 @@ export async function runAgentPlayground(
   let requested = false;
   try {
     // KB: search with the latest user message, just like buffer.ts.
-    const lastUserMessage =
-      [...input.messages].reverse().find((m) => m.role === "user")?.content ?? "";
-    const [kbResults, kbLinks] = await Promise.all([
+    const lastUserIndex = input.messages.map((m) => m.role).lastIndexOf("user");
+    const lastUserMessage = input.messages[lastUserIndex]?.content ?? "";
+    const [kbHits, kbLinks, coverageTable] = await Promise.all([
       searchKb(workspaceId, lastUserMessage, 3),
       listKbSourceLinks(workspaceId),
+      loadCoverage(workspaceId),
     ]);
+    const coverage = applyCoverage(
+      coverageTable,
+      kbHits,
+      lastUserMessage,
+      input.messages.slice(0, Math.max(lastUserIndex, 0)),
+    );
     const kbText = [
-      formatKbContext(kbResults),
+      formatKbContext(coverage.results),
+      coverage.block,
       formatKbReferenceLinks(kbLinks),
     ]
       .filter(Boolean)
