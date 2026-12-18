@@ -71,9 +71,9 @@ test("enforceCostPolicy allows when today's usage is under the warn threshold", 
   assert.equal(insertedRows.length, 0);
 });
 
-test("enforceCostPolicy degrades at 800,000 and logs the day's first cost_alert", async () => {
+test("enforceCostPolicy degrades at 2,400,000 and logs the day's first cost_alert", async () => {
   reset();
-  rpcResponse = { data: 800_000, error: null };
+  rpcResponse = { data: 2_400_000, error: null };
   selectQueue = [{ data: [], error: null }]; // no cost_alert yet today
   const result = await enforceCostPolicy("ws_1");
   assert.deepEqual(result, {
@@ -87,7 +87,7 @@ test("enforceCostPolicy degrades at 800,000 and logs the day's first cost_alert"
 
 test("enforceCostPolicy logs cost_alert at most once per workspace and day", async () => {
   reset();
-  rpcResponse = { data: 900_000, error: null };
+  rpcResponse = { data: 2_500_000, error: null };
   selectQueue = [{ data: [{ id: "evt_1" }], error: null }];
   const result = await enforceCostPolicy("ws_1");
   assert.equal(result.policy, "degrade");
@@ -95,9 +95,9 @@ test("enforceCostPolicy logs cost_alert at most once per workspace and day", asy
   assert.ok(selectOps[0].some(([op, col, val]) => op === "eq" && col === "type" && val === "cost_alert"));
 });
 
-test("enforceCostPolicy cuts at 1,000,000 and logs the day's first cost_cut", async () => {
+test("enforceCostPolicy cuts at 3,000,000 and logs the day's first cost_cut", async () => {
   reset();
-  rpcResponse = { data: 1_000_000, error: null };
+  rpcResponse = { data: 3_000_000, error: null };
   selectQueue = [{ data: [], error: null }];
   const result = await enforceCostPolicy("ws_1");
   assert.deepEqual(result, { policy: "cut", reason: "daily_hard_limit" });
@@ -106,7 +106,7 @@ test("enforceCostPolicy cuts at 1,000,000 and logs the day's first cost_cut", as
   assert.equal((insertedRows[0] as { type: string; level: string }).level, "error");
 
   reset();
-  rpcResponse = { data: 1_000_000, error: null };
+  rpcResponse = { data: 3_000_000, error: null };
   selectQueue = [{ data: [{ id: "evt_cut" }], error: null }];
   await enforceCostPolicy("ws_1");
   assert.equal(insertedRows.length, 0, "a second cut the same day adds no event");
@@ -127,8 +127,8 @@ test("before db-push the cap still holds: a missing sum function falls back to s
   selectQueue = [
     {
       data: [
-        { payload: { total_tokens: 700_000 } },
-        { payload: { total_tokens: 400_000 } },
+        { payload: { total_tokens: 2_100_000 } },
+        { payload: { total_tokens: 1_200_000 } },
         { payload: { total_tokens: "corrupt" } },
       ],
       error: null,
@@ -151,7 +151,7 @@ test("before db-push the cap still holds: a missing sum function falls back to s
 test("the fallback keeps paging by what came back, even when pages are smaller than asked", async () => {
   reset();
   rpcResponse = { data: null, error: { code: "PGRST202", hint: null } };
-  const row = { payload: { total_tokens: 300_000 } };
+  const row = { payload: { total_tokens: 900_000 } };
   selectQueue = [
     { data: [row, row], error: null },
     { data: [row, row], error: null },
@@ -193,7 +193,7 @@ test("enforceCostPolicy trusts a sum past what a single 1000-row PostgREST page 
   // test only proves enforceCostPolicy trusts whatever number the RPC
   // returns, since the summing itself now happens in Postgres.
   reset();
-  rpcResponse = { data: 1_500_499, error: null };
+  rpcResponse = { data: 3_500_499, error: null };
   const result = await enforceCostPolicy("ws_1");
   assert.deepEqual(result, { policy: "cut", reason: "daily_hard_limit" });
 });

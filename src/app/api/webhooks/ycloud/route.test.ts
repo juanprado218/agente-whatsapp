@@ -25,6 +25,7 @@ const unused = async () => {
   throw new Error("not expected in this test");
 };
 let inboundCalls = 0;
+let convAiEnabled = true;
 const echoCalls: Array<{ workspaceId: string; echo: Record<string, unknown> }> = [];
 mock.module("@/features/inbox/services/normalizer.ts", {
   exports: {
@@ -36,7 +37,7 @@ mock.module("@/features/inbox/services/normalizer.ts", {
       inboundCalls++;
       return {
         contact: { id: "ct_1" },
-        conversation: { id: "conv_1", ai_enabled: true },
+        conversation: { id: "conv_1", ai_enabled: convAiEnabled },
         message: { id: "msg_1" },
       };
     },
@@ -85,8 +86,14 @@ mock.module("@/features/inbox/services/country-code.ts", {
     },
   },
 });
+let resumeCalls = 0;
 mock.module("@/features/inbox/services/auto-resume.ts", {
-  exports: { resumeAiIfPhoneIdle: async () => false },
+  exports: {
+    resumeAiIfPhoneIdle: async () => {
+      resumeCalls++;
+      return true;
+    },
+  },
 });
 // after() needs a request scope; here it just runs the callback.
 const afterTasks: Array<Promise<unknown>> = [];
@@ -316,4 +323,21 @@ test("synced history and badly signed phone replies change nothing", async () =>
   );
   assert.equal(res.status, 401);
   assert.equal(echoCalls.length, 0);
+});
+
+test("a customer who writes to a chat the person is handling gets no agent turn, however long ago", async () => {
+  convAiEnabled = false;
+  inboundCalls = 0;
+  batchCalls = 0;
+  resumeCalls = 0;
+  try {
+    const res = await inbound("+15550000000", { type: "text", text: { body: "me confirma si llega hoy?" } });
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).ai, false);
+    assert.equal(inboundCalls, 1, "the message is still stored");
+    assert.equal(batchCalls, 0, "but starts no agent turn");
+    assert.equal(resumeCalls, 0, "and nothing turns the agent back on by itself");
+  } finally {
+    convAiEnabled = true;
+  }
 });

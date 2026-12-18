@@ -18,12 +18,13 @@ function svc() {
 
 type Svc = ReturnType<typeof svc>;
 
-// Hard cut: AI is completely halted above this daily token count. Kept at the
-// 1,000,000 tokens the old per-turn check in cost-tracker enforced.
-const DAILY_TOKEN_HARD_LIMIT = 1_000_000;
+// Hard cut: AI is completely halted above this daily token count (UTC day:
+// resets at 19:00 in Ecuador). Raised from 1,000,000 on 2026-12-18: a normal
+// busy day (~75 replies at ~14,500 tokens) hit it and silenced the agent.
+const DAILY_TOKEN_HARD_LIMIT = 3_000_000;
 
 // Warn threshold: degrade to a cheaper model above this count
-export const DAILY_TOKEN_WARN_THRESHOLD = 800_000;
+export const DAILY_TOKEN_WARN_THRESHOLD = 2_400_000;
 
 const FALLBACK_MODEL = "openai/gpt-4o-mini";
 

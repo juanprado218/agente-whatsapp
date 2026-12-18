@@ -6,7 +6,6 @@ import {
   parseOutboundEcho,
 } from "@/features/inbox/services/ycloud-webhook-handler";
 import { processInbound, processOutboundEcho } from "@/features/inbox/services/normalizer";
-import { resumeAiIfPhoneIdle } from "@/features/inbox/services/auto-resume";
 import { checkRateLimits } from "@/features/inbox/services/cost-tracker";
 import {
   hasTimeToClaim,
@@ -343,12 +342,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
 
     // AI is toggled off — still fetch the media so the human agent sees it.
-    // A chat silenced by a reply from the phone comes back to the agent when
-    // the customer writes after two quiet hours.
-    if (
-      !conversation.ai_enabled &&
-      !(await resumeAiIfPhoneIdle(supabase, workspaceId, conversation.id))
-    ) {
+    // A chat silenced by a reply from the phone stays silenced, however long
+    // ago that was: whoever wrote is handling that customer. The agent only
+    // comes back when someone turns it on from the inbox. (auto-resume.ts can
+    // bring it back after quiet hours; it is deliberately not called here.)
+    if (!conversation.ai_enabled) {
       if (mediaJob) after(mediaJob);
       return NextResponse.json({ received: true, ai: false });
     }

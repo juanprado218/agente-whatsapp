@@ -8,6 +8,7 @@ import {
 import { drainHubSpotConversationLogs, type HubSpotLogTally } from "@/features/inbox/services/hubspot-log-queue";
 import { sweepStaleCalComClaims, type CalComSweepTally } from "@/features/tools/lib/calcom-claim-sweep";
 import { isAuthorized } from "@/lib/cron-auth";
+import { runFollowUps, type FollowUpTally } from "@/features/inbox/services/follow-up";
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Motor de automatizaciones — lo llama pg_cron cada minuto (job `automations`,
@@ -181,8 +182,20 @@ export async function GET(request: Request): Promise<NextResponse> {
     calcomClaims = { resolved: 0, released: 0, flagged: 0, error: "calcom_claims_threw" };
   }
 
+  // Seguimiento automático a clientes que dejaron de responder a la IA
+  // (follow-up.ts), al final y con lo que quede del mismo presupuesto.
+  let followUps: FollowUpTally = { sent: 0, skipped: 0, failed: 0 };
+  try {
+    followUps = await runFollowUps(deadline);
+    if (followUps.error) phaseFailed = true;
+  } catch (err) {
+    console.error("[cron/automations] follow-ups error:", err instanceof Error ? err.message : err);
+    phaseFailed = true;
+    followUps = { sent: 0, skipped: 0, failed: 0, error: "follow_ups_threw" };
+  }
+
   return NextResponse.json(
-    { ok: !phaseFailed, scanned, expanded, executed, hubspotLogs, calcomClaims },
+    { ok: !phaseFailed, scanned, expanded, executed, hubspotLogs, calcomClaims, followUps },
     { status: phaseFailed ? 500 : 200 },
   );
 }

@@ -30,6 +30,7 @@ import {
   formatKbReferenceLinks,
 } from "./kb-service";
 import { loadCoverage, applyCoverage } from "./coverage-context";
+import { splitReply, promisesHuman } from "./reply-parts";
 import { enforceCostPolicy, buildCostAwareSystemPrompt } from "./cost-enforcer";
 import {
   getConversationHistory,
@@ -466,7 +467,13 @@ async function consolidateBatch(
           ? `[El cliente envió una imagen con el texto]: "${caption}"`
           : "[El cliente envió una imagen; pídele que describa qué necesita]";
       case "video":
-        return `[El cliente envió un video${caption ? ` con el texto: "${caption}"` : ""}; no puedo verlo, pídele que lo describa o deriva a una persona]`;
+        // Messages that come from an Instagram/Facebook ad carry the ad's video
+        // plus the customer's written text ("¡Hola! Quiero más información").
+        // The text IS the message — pass it through plain, like a voice-note
+        // transcript. Telling the model "no puedo verlo" made it answer "no puedo
+        // recibir este mensaje" even though the text was clear.
+        if (caption) return caption;
+        return "[El cliente envió un video, probablemente de un anuncio; trátalo como un saludo e indícale cómo puedes ayudarle]";
       case "document":
         return `[El cliente envió un documento${filename ? `: "${filename}"` : ""}${caption ? ` con el texto: "${caption}"` : ""}; no puedo leer su contenido, pídele los datos clave o deriva a una persona]`;
       case "sticker":
@@ -1110,8 +1117,12 @@ export async function processNextBatch(): Promise<ProcessBatchResult> {
           : WRITE_UNCONFIRMED,
       };
     }
+    // Telling the customer a person will attend means the AI is done: if the
+    // text says so but the tool never ran, hand off anyway.
     const handoffReason =
-      findHandoffReason(reply.toolResults) ?? pendingHandoffOf(batch.meta);
+      findHandoffReason(reply.toolResults) ??
+      pendingHandoffOf(batch.meta) ??
+      (promisesHuman(reply.text) ? "agent_stuck" : null);
 
     if (!reply.text.trim()) {
       // A person was asked for but there's no reply: hand off right away,
@@ -1338,6 +1349,35 @@ export async function processNextBatch(): Promise<ProcessBatchResult> {
  * nothing left and it is safe to send the same text again: the retry path
  * re-queues the batch, which still holds the text in `pending_reply`.
  */
+/**
+ * The rest of a reply split into several messages, in order. Best effort: the
+ * first one already left, so a failure here is logged and never retried (a
+ * retry could reach the customer twice).
+ */
+async function sendFollowUps(batch: MessageBatch, parts: string[]): Promise<void> {
+  for (const body of parts) {
+    // A short pause so WhatsApp keeps the order.
+    await new Promise((resolve) => setTimeout(resolve, 1_000));
+    try {
+      const result = await dispatchText({
+        workspaceId: batch.workspace_id,
+        conversationId: batch.conversation_id,
+        body,
+        recordRetryableFailure: true,
+        noteWhenBlocked: true,
+        meta: { batch_id: batch.id },
+      });
+      if (!result.ok) {
+        console.error("[buffer] follow-up message not sent:", result.errorCode);
+        return;
+      }
+    } catch (err) {
+      console.error("[buffer] follow-up message failed:", err);
+      return;
+    }
+  }
+}
+
 async function deliverReply(
   supabase: ReturnType<typeof svc>,
   batch: MessageBatch,
@@ -1374,10 +1414,11 @@ async function deliverReply(
   }
 
   // ── Dispatch via single exit point (SEC-04) ──
+  const [firstPart, ...moreParts] = splitReply(text);
   const dispatchResult = await dispatchText({
     workspaceId: batch.workspace_id,
     conversationId: batch.conversation_id,
-    body: text,
+    body: firstPart,
     // AI-generated: no senderUserId
     recordRetryableFailure: isLastAttempt,
     // A reply blocked by the 24h window or an opt-out stays visible.
@@ -1399,6 +1440,7 @@ async function deliverReply(
   }
 
   progress.replySent = true;
+  if (dispatchResult.ok) await sendFollowUps(batch, moreParts);
   // A person was asked for: hand off now that the reply was sent (tool:, no
   // generic acknowledgement) or definitively wasn't (tool_unsent:, the
   // contact gets the acknowledgement). Before closing the batch, so a worker

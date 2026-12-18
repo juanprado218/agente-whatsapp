@@ -81,6 +81,19 @@ mock.module("@/features/tools/lib/calcom-claim-sweep.ts", {
   },
 });
 
+const followUpCalls: Array<{ deadline: number }> = [];
+let followUpResult: Record<string, unknown> = { sent: 0, skipped: 0, failed: 0 };
+let followUpShouldThrow = false;
+mock.module("@/features/inbox/services/follow-up.ts", {
+  exports: {
+    runFollowUps: async (deadline: number) => {
+      followUpCalls.push({ deadline });
+      if (followUpShouldThrow) throw new Error("timeout del modelo en el seguimiento");
+      return followUpResult;
+    },
+  },
+});
+
 const { GET, maxDuration, RUN_BUDGET_MS } = await import("./route.ts");
 
 function req(auth?: string) {
@@ -106,6 +119,9 @@ function reset() {
   hubspotLogsShouldThrow = false;
   calcomSweepCalls.length = 0;
   calcomSweepResult = { resolved: 0, released: 0, flagged: 0 };
+  followUpCalls.length = 0;
+  followUpResult = { sent: 0, skipped: 0, failed: 0 };
+  followUpShouldThrow = false;
 }
 
 // ── Camino correcto ──────────────────────────────────────────────────────────
@@ -122,6 +138,7 @@ test("con el bearer correcto escanea, expande y después drena, con la forma exa
     executed: { done: 4, failed: 1, skipped: 0, retry: 0, lost: 0 },
     hubspotLogs: { done: 1, retry: 0, failed: 0, cancelled: 0 },
     calcomClaims: { resolved: 0, released: 0, flagged: 0 },
+    followUps: { sent: 0, skipped: 0, failed: 0 },
   });
   assert.equal(scanCalls.length, 1);
   assert.equal(expandCalls.length, 1);
@@ -415,4 +432,29 @@ test("the Cal.com claim sweep runs last, on the same deadline; its failed lookup
   const res = await GET(req("Bearer s3cret"));
   assert.equal(res.status, 500);
   assert.equal(((await res.json()) as { calcomClaims: { error: string } }).calcomClaims.error, "calcom_sweep_lookup_failed");
+});
+
+// ── Seguimiento automático ───────────────────────────────────────────────────
+
+test("el seguimiento corre al final con el mismo deadline y su tally viaja en la respuesta", async () => {
+  reset();
+  process.env.CRON_SECRET = "s3cret";
+  followUpResult = { sent: 1, skipped: 2, failed: 0 };
+  const res = await GET(req("Bearer s3cret"));
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { followUps: unknown };
+  assert.deepEqual(body.followUps, { sent: 1, skipped: 2, failed: 0 });
+  assert.equal(followUpCalls.length, 1);
+  assert.equal(followUpCalls[0].deadline, calcomSweepCalls[0].deadline);
+});
+
+test("si el seguimiento lanza, el tick responde 500 con un código y sin el mensaje", async () => {
+  reset();
+  process.env.CRON_SECRET = "s3cret";
+  followUpShouldThrow = true;
+  const res = await GET(req("Bearer s3cret"));
+  assert.equal(res.status, 500);
+  const text = await res.text();
+  assert.ok(text.includes("follow_ups_threw"));
+  assert.ok(!text.includes("timeout del modelo"));
 });

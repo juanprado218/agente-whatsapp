@@ -69,13 +69,22 @@ test("orders and locations become readable text", () => {
 
 test("an unknown type is named, sanitised, instead of passing as media", () => {
   assert.equal(
-    inboundContentText({}, "unsupported"),
-    "[Mensaje de WhatsApp no compatible: unsupported]",
-  );
-  assert.equal(
     inboundContentText({}, "Weird<script>Type"),
     "[Mensaje de WhatsApp no compatible: weirdscripttype]",
   );
+});
+
+test("an ad message that arrives unsupported reads as a greeting, never 'no compatible'", () => {
+  const fromAd = inboundContentText(
+    { referral: { source_type: "ad", headline: "Rompecabezas de madera", media_type: "video" } },
+    "unsupported",
+  );
+  assert.equal(
+    fromAd,
+    '¡Hola! Quiero más información (escribo desde el anuncio "Rompecabezas de madera")',
+  );
+  assert.equal(inboundContentText({}, "unsupported"), "¡Hola! Quiero más información");
+  assert.equal(inboundContentText({}, "unknown"), "¡Hola! Quiero más información");
 });
 
 test("a reaction names its emoji", () => {

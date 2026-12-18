@@ -1528,3 +1528,26 @@ test("a retry owing a handoff after a write still tells the team to check the wr
   const note = notes().find((n) => (n.meta as Row).reason === "write_tool_unfinished");
   assert.match(String(note?.body), /schedule_highlevel/);
 });
+
+test("a reply with a --- line goes out as two messages, in order", async () => {
+  reset();
+  const previous = generated;
+  generated = { text: "Precios\n---\nAdemás incluye envío" };
+  dispatchArgs.length = 0;
+  try {
+    const result = await processNextBatch();
+    assert.equal(result.processed, true);
+    assert.deepEqual(dispatchArgs.map((a) => a.body), ["Precios", "Además incluye envío"]);
+    assert.equal(batchRow().status, "processed");
+  } finally {
+    generated = previous;
+  }
+});
+
+test("a reply that says a person will attend hands off even if the tool never ran", async () => {
+  reset();
+  generated = { text: "Gracias por escribirnos 😊 En un momento te atiende un asesor." };
+  await processNextBatch();
+  assert.equal(dispatchArgs[0].body, "Gracias por escribirnos 😊 En un momento te atiende un asesor.");
+  assert.deepEqual(transitions, [{ to: "handoff_pending", trigger: "tool:agent_stuck" }]);
+});

@@ -68,6 +68,14 @@ function coordinate(value: unknown): string | null {
   return Number.isFinite(n) ? n.toFixed(5) : null;
 }
 
+/** The ad a click-to-WhatsApp message came from: its headline or body, short. */
+function adSummary(referral: Record<string, unknown> | null): string | null {
+  const ad = text(referral?.headline) ?? text(referral?.body);
+  if (!ad) return null;
+  const clean = ad.replace(/["\[\]\n\r]/g, " ").replace(/\s+/g, " ").trim();
+  return clean.length > 80 ? `${clean.slice(0, 80)}…` : clean || null;
+}
+
 /** Only letters, digits and a few separators: the type ends up in the text. */
 function safeType(type: string): string {
   return type.toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 40) || "desconocido";
@@ -123,6 +131,20 @@ export function inboundContentText(
     case "reaction": {
       const emoji = text(record(message.reaction)?.emoji);
       return emoji ? `[Reacción: ${emoji}]` : "[Reacción retirada]";
+    }
+    case "unsupported":
+    case "unknown": {
+      // Messages started from a Facebook/Instagram ad ("¡Hola! Quiero más
+      // información" + the ad's video) often reach the API as `unsupported`:
+      // the customer sees their text, we get none. Labelled "no compatible",
+      // the agent answered "no puedo recibir este mensaje" and broke the chat.
+      // Hand it over as the greeting it almost always is, in plain words: a
+      // bracketed note made the agent answer "¿en qué puedo ayudarte?" instead
+      // of the "más información" menu.
+      const ad = adSummary(record(message.referral));
+      return ad
+        ? `¡Hola! Quiero más información (escribo desde el anuncio "${ad}")`
+        : "¡Hola! Quiero más información";
     }
     default:
       return `[Mensaje de WhatsApp no compatible: ${safeType(type)}]`;
