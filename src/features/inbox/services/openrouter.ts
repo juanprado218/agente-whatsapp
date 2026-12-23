@@ -213,6 +213,29 @@ export interface ChatTurn {
   content: string;
 }
 
+/**
+ * Claude Haiku 5.5 thinks by default, and its thinking counts as output: chat
+ * replies run at a fixed, moderate effort, and short caps get room for it (THINKING_ROOM).
+ * Other models take no effort parameter here.
+ */
+const THINKING_ROOM = 768;
+function thinksByDefault(modelId: string): boolean {
+  return modelId.startsWith("anthropic/claude-haiku-5");
+}
+function replyEffort(modelId: string) {
+  return thinksByDefault(modelId)
+    ? { providerOptions: { openai: { reasoningEffort: "medium" as const } } }
+    : {};
+}
+
+function chatProviderOptions(modelId: string, oneToolCall: boolean) {
+  const openai = {
+    ...replyEffort(modelId).providerOptions?.openai,
+    ...(oneToolCall ? { parallelToolCalls: false } : {}),
+  };
+  return Object.keys(openai).length > 0 ? { providerOptions: { openai } } : {};
+}
+
 export async function generateChatReply(params: {
   model?: string;
   systemPrompt: string;
@@ -313,11 +336,11 @@ export async function generateChatReply(params: {
         ],
         tools: hasTools ? aiTools : undefined,
         stopWhen: hasTools ? stepCountIs(params.maxSteps ?? 5) : undefined,
-        maxOutputTokens: params.maxOutputTokens ?? 512,
+        maxOutputTokens:
+          (params.maxOutputTokens ?? 512) +
+          (thinksByDefault(modelId) ? THINKING_ROOM : 0),
         ...(params.noRetries ? { maxRetries: 0 } : {}),
-        ...(params.oneToolCall && hasTools
-          ? { providerOptions: { openai: { parallelToolCalls: false } } }
-          : {}),
+        ...chatProviderOptions(modelId, Boolean(params.oneToolCall && hasTools)),
         onStepFinish: (step) => {
           stepsDone++;
           usageSoFar.promptTokens += step.usage?.inputTokens ?? 0;
@@ -406,6 +429,25 @@ export interface GenerateWithToolsResult {
  *
  * In AI SDK v6 multi-step loops are controlled via stopWhen: stepCountIs(n).
  */
+/**
+ * Ends the turn when the model already wrote its farewell next to the
+ * handoff_human call. Another step would resend the whole prompt (doubling the
+ * turn's tokens) only to write the same text again.
+ */
+export function handedOffWithText({
+  steps,
+}: {
+  steps: ReadonlyArray<{
+    text?: string;
+    toolCalls?: ReadonlyArray<{ toolName: string }>;
+  }>;
+}): boolean {
+  const last = steps.at(-1);
+  if (!last?.text?.trim()) return false;
+  const calls = last.toolCalls ?? [];
+  return calls.length > 0 && calls.every((c) => c.toolName === "handoff_human");
+}
+
 export async function generateWithTools(
   params: GenerateWithToolsParams,
 ): Promise<GenerateWithToolsResult> {
@@ -482,8 +524,9 @@ export async function generateWithTools(
         { role: "user", content: params.userMessage },
       ],
       tools: hasTools ? aiTools : undefined,
-      stopWhen: hasTools ? stepCountIs(5) : undefined,
-      maxOutputTokens: 1024,
+      stopWhen: hasTools ? [stepCountIs(5), handedOffWithText] : undefined,
+      maxOutputTokens: 1536,
+      ...replyEffort(modelId),
       abortSignal: AbortSignal.any([
         aborter.signal,
         AbortSignal.timeout(hasTools ? LLM_TOOL_TURN_TIMEOUT_MS : LLM_TIMEOUT_MS),

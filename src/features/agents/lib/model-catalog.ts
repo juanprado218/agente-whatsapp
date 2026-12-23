@@ -41,6 +41,13 @@ export const MODEL_CATALOG: CatalogProvider[] = [
           "El mejor equilibrio calidad/costo. Recomendado por defecto para la mayoría de los agentes.",
       },
       {
+        id: "anthropic/claude-haiku-5.5",
+        label: "Claude Haiku 5.5",
+        tier: "fast",
+        recommendation:
+          "El más económico. Ideal para alto volumen de mensajes de WhatsApp.",
+      },
+      {
         id: "anthropic/claude-haiku-4.5",
         label: "Claude Haiku 4.5",
         tier: "fast",

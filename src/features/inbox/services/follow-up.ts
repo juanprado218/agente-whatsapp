@@ -250,6 +250,7 @@ async function generateFollowUp(
     nowContext: buildNowContext(timeZone),
     bizContext: buildBusinessInfoContext(businessInfo),
     promptBase: resolvedPrompt.body,
+    followUp: true,
     summary: typeof conv.summary === "string" ? conv.summary.trim() : "",
     responseStyle: activeAgent?.config.responseStyle ?? null,
     guardrails: resolvedPrompt.guardrails ?? null,

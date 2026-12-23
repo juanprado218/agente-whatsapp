@@ -31,10 +31,9 @@ export const handoffHumanTool: Tool<HandoffArgs> = {
     "intentaste responder y la información necesaria no está disponible en el " +
     "contexto ni en ninguna herramienta. No la uses para cualquier pregunta " +
     "difícil, ni antes de intentar responder, ni cuando la respuesta está a la " +
-    "vista. Llama primero a esta herramienta; recién después, cuando devuelva, " +
-    "escribe como tu respuesta final del turno el mensaje de despedida " +
-    "avisándole al cliente que lo va a atender una persona del equipo — esa " +
-    "respuesta final no puede quedar vacía.",
+    "vista. Escribe en el MISMO mensaje en que la llamas la despedida que " +
+    "leerá el cliente, avisándole que lo va a atender una persona del equipo. " +
+    "Esa despedida no puede quedar vacía.",
   schema,
   // El gate real es tool_configs por workspace, como en todas las tools.
   enabledFor: () => true,

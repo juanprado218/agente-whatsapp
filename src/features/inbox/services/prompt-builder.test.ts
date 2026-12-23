@@ -45,3 +45,19 @@ test("TOOL_HONESTY_NOTE comes after the guardrails block when guardrails are con
     "expected the tool-honesty note to come after the guardrails block, so a workspace rule can't override it",
   );
 });
+
+test("the automatic follow-up section only travels on follow-up turns", () => {
+  const promptBase =
+    'Vende.\r\n\r\n7. PEDIDO\r\nPide datos.\r\n\r\n8. SEGUIMIENTO (solo con un "Aviso interno del sistema")\r\nEscribe un mensaje corto.\r\n\r\n9. PAGOS\r\nAl recibir.';
+  const parts = { nowContext: "now", bizContext: "biz", promptBase };
+  const chat = buildSystemPrompt(parts);
+  assert.ok(!chat.includes("Escribe un mensaje corto."));
+  assert.ok(chat.includes("Pide datos.") && chat.includes("9. PAGOS"));
+  assert.ok(buildSystemPrompt({ ...parts, followUp: true }).includes("Escribe un mensaje corto."));
+});
+
+test("a SEGUIMIENTO section about tracking orders stays in the chat", () => {
+  const promptBase = "Vende.\n\n2. SEGUIMIENTO DE PEDIDOS\nPide el número de guía.";
+  const chat = buildSystemPrompt({ nowContext: "now", bizContext: "biz", promptBase });
+  assert.ok(chat.includes("Pide el número de guía."));
+});

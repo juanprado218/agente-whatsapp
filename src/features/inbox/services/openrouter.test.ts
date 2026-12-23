@@ -60,7 +60,7 @@ mock.module("@/features/tools/index.ts", {
 mock.module("@/features/agents/services/active-agent.ts", { exports: { getActiveAgent: async () => null } });
 mock.module("@/shared/lib/integration-secrets.ts", { exports: { decryptCredentials: async () => ({}) } });
 
-const { generateReply, generateChatReply, generateWithTools } = await import("./openrouter.ts");
+const { generateReply, generateChatReply, handedOffWithText, generateWithTools } = await import("./openrouter.ts");
 
 test("generateReply reports the tokens of every step", async () => {
   const r = await generateReply({ systemPrompt: "s", userMessage: "u", workspaceId: "ws_1" });
@@ -508,6 +508,42 @@ test("generateChatReply without the /probar options sends what it sent before (a
     assert.equal((seen as { maxRetries?: unknown }).maxRetries, undefined);
     assert.equal((seen as { stopWhen?: unknown }).stopWhen, undefined);
     assert.deepEqual(reply, { text: "{}", promptTokens: 50, completionTokens: 9 });
+  } finally {
+    generateImpl = null;
+  }
+});
+
+test("handedOffWithText: ends the turn only when the farewell came with the handoff", () => {
+  const handoff = [{ toolName: "handoff_human" }];
+  assert.equal(handedOffWithText({ steps: [{ text: "Te atiende un asesor", toolCalls: handoff }] }), true);
+  assert.equal(handedOffWithText({ steps: [{ text: " ", toolCalls: handoff }] }), false);
+  assert.equal(
+    handedOffWithText({ steps: [{ text: "x", toolCalls: [...handoff, { toolName: "lookup" }] }] }),
+    false,
+  );
+  assert.equal(handedOffWithText({ steps: [{ text: "hola", toolCalls: [] }] }), false);
+});
+
+test("Claude Haiku 5.5 runs at medium effort with room to think; other models are untouched", async () => {
+  const seen: Array<{ maxOutputTokens?: number; providerOptions?: { openai?: { reasoningEffort?: string } } }> = [];
+  generateImpl = async (raw) => {
+    seen.push(raw as never);
+    return { text: "ok", usage: LAST_STEP, totalUsage: ALL_STEPS, steps: [{}] };
+  };
+  try {
+    for (const model of ["anthropic/claude-haiku-5.5", "anthropic/claude-haiku-4.5"]) {
+      await generateChatReply({
+        model,
+        systemPrompt: "s",
+        messages: [{ role: "user", content: "u" }],
+        maxOutputTokens: 300,
+        workspaceId: "ws_1",
+      });
+    }
+    assert.equal(seen[0].providerOptions?.openai?.reasoningEffort, "medium");
+    assert.ok(seen[0].maxOutputTokens! > 300);
+    assert.equal(seen[1].providerOptions, undefined);
+    assert.equal(seen[1].maxOutputTokens, 300);
   } finally {
     generateImpl = null;
   }

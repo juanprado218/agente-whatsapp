@@ -36,6 +36,8 @@ export interface BuildSystemPromptParts {
   responseStyle?: ResponseStyle | null;
   guardrails?: PromptGuardrails | null;
   vars?: SystemPromptVars;
+  /** The turn writes an automatic follow-up: keeps the SEGUIMIENTO section. */
+  followUp?: boolean;
 }
 
 // "balanced" is the natural default → no block, keeps the prompt lean.
@@ -111,6 +113,19 @@ function buildGuardrailsBlock(g: PromptGuardrails | null | undefined): string {
   return lines.join("\n");
 }
 
+// "8. SEGUIMIENTO ..." up to the next numbered, upper-case heading or the end.
+const FOLLOW_UP_SECTION =
+  /(?:^|\n)\d+\. SEGUIMIENTO\b[\s\S]*?(?=\n\d+\. [A-ZÁÉÍÓÚÑ]{3,}|$(?![\s\S]))/;
+
+/** Follow-up instructions are dead weight (paid on every turn) in a normal chat. */
+export function withoutFollowUpSection(body: string): string {
+  // Only the section written for the automatic follow-up ("Aviso interno del
+  // sistema"), never one that tells the agent how to track an order.
+  return body.replace(FOLLOW_UP_SECTION, (s) =>
+    /aviso interno/i.test(s) ? "" : s,
+  );
+}
+
 export function buildSystemPrompt(parts: BuildSystemPromptParts): string {
   const summaryBlock =
     parts.summary && parts.summary.trim()
@@ -122,7 +137,10 @@ export function buildSystemPrompt(parts: BuildSystemPromptParts): string {
     : "";
   const styleBlock = styleText ? `## Estilo de respuesta\n${styleText}` : "";
 
-  const base = substituteVars(parts.promptBase, parts.vars);
+  const base = substituteVars(
+    parts.followUp ? parts.promptBase : withoutFollowUpSection(parts.promptBase),
+    parts.vars,
+  );
   const guardrailsBlock = buildGuardrailsBlock(parts.guardrails);
 
   return [
